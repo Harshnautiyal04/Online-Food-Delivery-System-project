@@ -1,0 +1,155 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Online Food Delivery</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            height: 100vh;
+            background: linear-gradient(135deg, #ff7a18, #ffb347);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-box {
+            background: #ffffff;
+            padding: 40px;
+            width: 370px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            animation: fadeInDown 0.6s ease-out both;
+        }
+
+        .login-box img {
+            width: 80px;
+            margin-bottom: 20px;
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+            color: #ff7a18;
+            font-weight: 600;
+        }
+
+        .login-box input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #ff7a18;
+            box-shadow: 0 0 8px rgba(255, 122, 24, 0.3);
+            transform: scale(1.02);
+        }
+
+        .login-box button {
+            width: 100%;
+            padding: 12px;
+            background: #ff7a18;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .login-box button:hover {
+            background: #e66a0f;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(230, 106, 15, 0.4);
+        }
+
+        .login-box a {
+            display: block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .login-box a:hover {
+            color: #ff7a18;
+        }
+
+        .messages {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .messages li {
+            list-style: none;
+            background: #ffe5e5;
+            color: #cc0000;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-box">
+        <img src="{% static 'img/logo.png' %}" alt="Logo">
+        <h2>Login</h2>
+
+        <!-- Show error messages -->
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+        <br>
+
+        <div class="submission-link">Don't have an account?
+            <a href="{% url 'signup' %}">Sign Up</a>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,144 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Place Order | Online Food Delivery</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ff7a18, #ffb347);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .order-box {
+            background: #ffffff;
+            padding: 35px;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .order-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #ff7a18;
+            font-weight: 600;
+        }
+
+        .order-box select,
+        .order-box input,
+        .order-box textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 14px;
+        }
+
+        .order-box select:focus,
+        .order-box input:focus,
+        .order-box textarea:focus {
+            outline: none;
+            border-color: #ff7a18;
+        }
+
+        .order-box textarea {
+            resize: none;
+            height: 90px;
+        }
+
+        .order-box button {
+            width: 100%;
+            padding: 12px;
+            background: #ff7a18;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .order-box button:hover {
+            background: #e66a0f;
+        }
+
+        .messages {
+            margin-bottom: 15px;
+        }
+
+        .messages li {
+            list-style: none;
+            padding: 10px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 6px;
+            background: #e5ffe9;
+            color: #007a1f;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #888;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #ff7a18;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="order-box">
+        <h2>🛒 Place Your Order</h2>
+
+        {% if messages %}
+        <ul class="messages">
+            {% for message in messages %}
+            <li>{{ message }}</li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+
+        <form method="POST" action="{% url 'order' %}">
+            {% csrf_token %}
+
+            <select name="food" required>
+                <option value="">-- Select Food Item --</option>
+                {% for food in foods %}
+                <option value="{{ food.item_id }}">{{ food.name }} — ₹{{ food.price }} ({{ food.restaurant.name }})</option>
+                {% endfor %}
+            </select>
+
+            <input type="number" name="quantity" placeholder="Quantity" min="1" required>
+
+            <textarea name="address" placeholder="Delivery Address" required></textarea>
+
+            <button type="submit">Place Order</button>
+        </form>
+
+        <a class="back-link" href="/">← Back to Home</a>
+    </div>
+
+</body>
+</html>
